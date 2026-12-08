@@ -63,12 +63,21 @@ button.ghost{background:transparent;border-color:transparent;color:var(--ink);te
 
 /* Practice */
 .controls{display:flex;flex-direction:column;gap:10px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{font-size:.88rem;min-height:36px;padding:5px 11px;border-radius:999px;background:#fff;color:var(--muted)}
-.chip[aria-pressed="true"]{background:#e8defe;border-color:#b79cf0;color:var(--hl-ink);font-weight:700}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
-.seg button{border:0;border-radius:0;min-height:38px;font-size:.92rem;padding:6px 12px}
-.seg button[aria-pressed="true"]{background:var(--ink);color:#fff;font-weight:700}
+.controls{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:14px 16px 16px;gap:14px}
+.cgroup{display:flex;flex-direction:column;gap:8px}
+.clabel{margin:0;font-family:var(--font-display);font-weight:700;font-size:1.2rem;color:var(--ink);line-height:1.2}
+.clabel span{font-family:var(--font-body);font-weight:400;font-size:.85rem;color:var(--muted);margin-left:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.opt{display:inline-flex;align-items:center;gap:8px;font-size:.92rem;min-height:42px;padding:6px 14px 6px 10px;border:2px solid #b8c4d8;border-radius:8px;background:#fff;color:var(--text);box-shadow:0 2px 0 #d5dce8}
+.opt:hover{border-color:var(--ink);background:#f7f9fd}
+.opt:active{transform:translateY(1px);box-shadow:none}
+.opt::before{content:"";flex:0 0 auto;width:18px;height:18px;border:2px solid #8a98b2;background:#fff;display:grid;place-items:center;font-size:13px;font-weight:700;line-height:1;color:#fff}
+.chip.opt::before{border-radius:4px}
+.dir.opt::before{border-radius:50%}
+.opt[aria-pressed="true"]{border-color:var(--hl-ink);background:#f1e9ff;color:var(--hl-ink);font-weight:700;box-shadow:0 2px 0 #c9b2f2}
+.chip.opt[aria-pressed="true"]::before{content:"✓";background:var(--hl-ink);border-color:var(--hl-ink)}
+.dir.opt[aria-pressed="true"]::before{background:radial-gradient(circle,var(--hl-ink) 0 4px,#fff 5px);border-color:var(--hl-ink)}
+.chip.all{font-weight:700}
 .card{padding:22px 22px 20px;display:flex;flex-direction:column;gap:14px}
 .ask{font-family:var(--font-display);font-size:1.2rem;color:var(--muted);margin:0}
 .ask .tag{font-family:var(--font-body);font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--hl-ink);background:#efe6ff;border-radius:4px;padding:2px 7px;margin-left:8px;vertical-align:middle}
@@ -161,14 +170,18 @@ del{text-decoration-color:var(--bad);text-decoration-thickness:2px}
   <!-- PRACTICA -->
   <section class="view" id="v-practica" aria-label="Practica">
     <div class="controls">
-      <div class="row">
-        <div class="seg" role="group" aria-label="Direcció">
-          <button type="button" id="dir-mix" data-dir="mix">Barrejat</button>
-          <button type="button" id="dir-f2n" data-dir="f2n">Fórmula → nom</button>
-          <button type="button" id="dir-n2f" data-dir="n2f">Nom → fórmula</button>
+      <div class="cgroup">
+        <p class="clabel" id="lbl-dir">Què et pregunto?<span>Tria'n una</span></p>
+        <div class="chips" role="group" aria-labelledby="lbl-dir">
+          <button type="button" class="dir opt" id="dir-mix" data-dir="mix">Barrejat</button>
+          <button type="button" class="dir opt" id="dir-f2n" data-dir="f2n">Fórmula → nom</button>
+          <button type="button" class="dir opt" id="dir-n2f" data-dir="n2f">Nom → fórmula</button>
         </div>
       </div>
-      <div class="chips" id="chips" aria-label="Famílies"></div>
+      <div class="cgroup">
+        <p class="clabel" id="lbl-fam">Quines famílies?<span id="fam-help"></span></p>
+        <div class="chips" id="chips" role="group" aria-labelledby="lbl-fam"></div>
+      </div>
     </div>
     <div class="paper card" id="qcard">
       <p class="ask" id="ask"></p>
@@ -287,9 +300,9 @@ del{text-decoration-color:var(--bad);text-decoration-thickness:2px}
   <!-- MEMORITZA -->
   <section class="view" id="v-memoritza" aria-label="Memoritza">
     <div class="row">
-      <div class="seg" role="group" aria-label="Cara de la targeta">
-        <button type="button" id="fc-f" aria-pressed="true">Veig la fórmula</button>
-        <button type="button" id="fc-n" aria-pressed="false">Veig el nom</button>
+      <div class="chips" role="group" aria-label="Cara de la targeta">
+        <button type="button" class="dir opt" id="fc-f" aria-pressed="true">Veig la fórmula</button>
+        <button type="button" class="dir opt" id="fc-n" aria-pressed="false">Veig el nom</button>
       </div>
       <span class="muted" id="fc-count"></span>
     </div>
@@ -816,14 +829,15 @@ if (typeof module !== 'undefined') module.exports = { ITEMS: ITEMS, checkName: c
   function renderDir() { document.querySelectorAll('[data-dir]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.dir === S.dir)); }); }
   function renderChips() {
     var c = $('chips'); c.innerHTML = '';
-    var all = document.createElement('button'); all.type = 'button'; all.className = 'chip'; all.textContent = 'Totes';
-    all.setAttribute('aria-pressed', String(S.fams.length === Object.keys(FAMS).length));
+    var isAll = S.fams.length === Object.keys(FAMS).length;
+    $('fam-help').textContent = isAll ? "Ara surten totes. Toca'n una per practicar només aquella." : "Toca per afegir-ne o treure'n.";
+    var all = document.createElement('button'); all.type = 'button'; all.className = 'chip opt all'; all.textContent = 'Totes';
+    all.setAttribute('aria-pressed', String(isAll));
     all.addEventListener('click', function () { S.fams = Object.keys(FAMS); save(); renderChips(); next(); });
     c.appendChild(all);
     Object.keys(FAMS).forEach(function (f) {
-      var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = FAMS[f];
-      var only = S.fams.length === 1 && S.fams[0] === f;
-      b.setAttribute('aria-pressed', String(S.fams.length !== Object.keys(FAMS).length && S.fams.indexOf(f) >= 0));
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'chip opt'; b.textContent = FAMS[f];
+      b.setAttribute('aria-pressed', String(!isAll && S.fams.indexOf(f) >= 0));
       b.addEventListener('click', function () {
         if (S.fams.length === Object.keys(FAMS).length) S.fams = [f];
         else if (S.fams.indexOf(f) >= 0) { S.fams = S.fams.filter(function (x) { return x !== f; }); if (!S.fams.length) S.fams = Object.keys(FAMS); }

@@ -97,6 +97,7 @@ button.ghost{background:transparent;border-color:transparent;color:var(--ink);te
 .answer input:focus{border-color:var(--ink)}
 .keys{display:flex;flex-wrap:wrap;gap:6px}
 .keys button{min-height:38px;min-width:44px;padding:4px 10px;font-weight:700;color:var(--ink)}
+.keynote{margin:0;font-size:.88rem;line-height:1.45;color:#3a4357;background:#f6f1ff;border-left:4px solid var(--hl);border-radius:4px;padding:8px 12px;max-width:68ch}
 .keys .kl{font-weight:400;font-size:.8rem;color:var(--muted);margin-left:4px}
 .preview{min-height:1.6em;font-size:1.15rem;color:var(--muted)}
 .fb{border-radius:6px;padding:14px 16px;border-left:6px solid;display:flex;flex-direction:column;gap:8px}
@@ -212,6 +213,7 @@ del{text-decoration-color:var(--bad);text-decoration-thickness:2px}
         <button type="button" data-k="·" aria-label="Punt volat, com a beril·li">· <span class="kl">beril·li</span></button>
         <button type="button" data-k="'" aria-label="Apòstrof, com a d'alumini">' <span class="kl">d'alumini</span></button>
       </div>
+      <p class="keynote" id="keynote"><b>Per a què serveixen?</b> El botó <b>·</b> escriu el punt volat de beril·li o tel·lurur. El botó <b>'</b> escriu l'apòstrof de d'alumini o d'hidrogen. A l'ordinador també ho pots escriure amb el teclat: el punt volat és Majúscules + 3. <b>L'ortografia compta a l'examen:</b> accents, punt volat i apòstrof. Si te'n deixes un, la resposta només val la meitat.</p>
       <div class="preview" id="preview" aria-live="polite"></div>
       <div class="row" id="helpers">
         <button type="button" class="ghost" id="hint">Pista</button>
@@ -635,7 +637,7 @@ function deScript(s) {
 function nn(s) {
   return s.normalize('NFC').toLowerCase().replace(/[’‘`´]/g, "'").replace(/\s+/g, ' ').trim().replace(/\.$/, '')
     .replace(/\s*\(\s*/g, '(').replace(/\s*\)/g, ')').replace(/d'\s+/g, "d'")
-    .replace(/l[.•∙·‧]l|ŀl/g, 'l·l').replace(/^i[oó] /, '');
+    .replace(/l[•∙·‧]l|ŀl/g, 'l·l').replace(/^i[oó] /, '');
 }
 function strip(s) { return s.normalize('NFD').replace(/[̀-ͯ]/g, ''); }
 function elideFix(s) { return s.replace(/\bde ([aeiouàèéíòóúh])/g, "d'$1"); }
@@ -654,6 +656,8 @@ function checkName(it, raw) {
   var i, t;
   for (i = 0; i < it.warnNames.length; i++) if (nn(it.warnNames[i][0]) === s) return { lvl: 'warn', msg: it.warnNames[i][1] };
   for (i = 0; i < it.nTraps.length; i++) { t = it.nTraps[i]; if (nn(t[0]) === s || strip(nn(t[0])) === strip(s)) return { lvl: 'bad', msg: t[1] }; }
+  var dotFix = s.replace(/l\.l/g, 'l·l');
+  if (dotFix !== s && acc.indexOf(dotFix) >= 0) return { lvl: 'warn', msg: "Gairebé perfecte: s'escriu amb punt volat (l·l), no amb un punt normal." };
   var fixed = elideFix(s);
   if (acc.indexOf(fixed) >= 0) return { lvl: 'warn', msg: "Gairebé perfecte: davant de vocal o h s'apostrofa (d'…)." };
   var accS = acc.map(strip);
@@ -769,6 +773,7 @@ if (typeof module !== 'undefined') module.exports = { ITEMS: ITEMS, checkName: c
     document.querySelectorAll('#keys [data-k="·"],#keys [data-k="\'"]').forEach(function (b) { b.hidden = true; });
     if (curDir === 'f2n') { $('keys').hidden = false; document.querySelectorAll('#keys button').forEach(function (b) { b.hidden = ['·', "'"].indexOf(b.dataset.k) < 0; }); }
     else document.querySelectorAll('#keys button').forEach(function (b) { b.hidden = ['·', "'"].indexOf(b.dataset.k) >= 0; });
+    $('keynote').hidden = curDir !== 'f2n';
     $('preview').innerHTML = '';
     $('hintbox').innerHTML = '';
     $('fb').innerHTML = '';

@@ -97,7 +97,9 @@ button.ghost{background:transparent;border-color:transparent;color:var(--ink);te
 .answer input:focus{border-color:var(--ink)}
 .keys{display:flex;flex-wrap:wrap;gap:6px}
 .keys button{min-height:38px;min-width:44px;padding:4px 10px;font-weight:700;color:var(--ink)}
-.keynote{margin:0;font-size:.88rem;line-height:1.45;color:#3a4357;background:#f6f1ff;border-left:4px solid var(--hl);border-radius:4px;padding:8px 12px}
+.keynote{margin:0;font-size:.95rem;line-height:1.45;color:#3a4357;background:#f6f1ff;border-left:4px solid var(--hl);border-radius:4px;padding:8px 12px;display:flex;flex-direction:column;gap:3px}
+.keynote p{margin:0}
+.keynote[hidden]{display:none}
 .keys .kl{font-weight:400;font-size:.8rem;color:var(--muted);margin-left:4px}
 .preview{min-height:1.6em;font-size:1.15rem;color:var(--muted)}
 .fb{border-radius:6px;padding:14px 16px;border-left:6px solid;display:flex;flex-direction:column;gap:8px}
@@ -213,7 +215,11 @@ del{text-decoration-color:var(--bad);text-decoration-thickness:2px}
         <button type="button" data-k="·" aria-label="Punt volat, com a beril·li">· <span class="kl">beril·li</span></button>
         <button type="button" data-k="'" aria-label="Apòstrof, com a d'alumini">' <span class="kl">d'alumini</span></button>
       </div>
-      <p class="keynote" id="keynote"><b>·</b> punt volat (beril·li) · <b>'</b> apòstrof (d'alumini) · A l'ordinador: Maj + 3 fa el punt volat. <b>L'ortografia compta:</b> una falta i la resposta val la meitat.</p>
+      <div class="keynote" id="keynote">
+        <p>El botó <b>·</b> escriu el punt volat de beril·li. A l'ordinador, prem Majúscules + 3.</p>
+        <p>El botó <b>'</b> escriu l'apòstrof de d'alumini.</p>
+        <p><b>L'ortografia compta a l'examen.</b> Amb una falta, la resposta val la meitat.</p>
+      </div>
       <div class="preview" id="preview" aria-live="polite"></div>
       <div class="row" id="helpers">
         <button type="button" class="ghost" id="hint">Pista</button>

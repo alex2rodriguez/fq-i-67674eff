@@ -1,5 +1,5 @@
 // Offline cache for the formulation app. The version changes whenever a file changes.
-const CACHE = 'formulacio-f2e93cf65a';
+const CACHE = 'formulacio-6e48af3d37';
 const FILES = [
  "./",
  "fonts/AtkinsonHyperlegible-400-latin-ext.woff2",

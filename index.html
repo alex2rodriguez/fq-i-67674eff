@@ -62,8 +62,15 @@ button.ghost{background:transparent;border-color:transparent;color:var(--ink);te
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 
 /* Practice */
-.controls{display:flex;flex-direction:column;gap:10px}
-.controls{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:14px 16px 16px;gap:14px}
+.controls{display:block;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:6px 14px}
+.controls summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-height:44px}
+.controls summary::-webkit-details-marker{display:none}
+.controls .sumlbl{font-family:var(--font-display);font-weight:700;font-size:1.15rem;color:var(--ink)}
+.controls #sumtxt{color:var(--text);font-weight:700;font-size:.95rem}
+.controls .chev{margin-left:auto;font-size:.85rem;font-weight:700;color:var(--hl-ink);background:#efe6ff;border-radius:999px;padding:4px 12px}
+.controls .chev::before{content:"Canvia ▾"}
+.controls[open] .chev::before{content:"Tanca ▴"}
+.cbody{display:flex;flex-direction:column;gap:14px;padding:8px 0 12px}
 .cgroup{display:flex;flex-direction:column;gap:8px}
 .clabel{margin:0;font-family:var(--font-display);font-weight:700;font-size:1.2rem;color:var(--ink);line-height:1.2}
 .clabel span{font-family:var(--font-body);font-weight:400;font-size:.85rem;color:var(--muted);margin-left:6px}
@@ -82,7 +89,7 @@ button.ghost{background:transparent;border-color:transparent;color:var(--ink);te
 .ask{font-family:var(--font-display);font-size:1.2rem;color:var(--muted);margin:0}
 .ask .tag{font-family:var(--font-body);font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--hl-ink);background:#efe6ff;border-radius:4px;padding:2px 7px;margin-left:8px;vertical-align:middle}
 .prompt{font-size:clamp(2.1rem,8vw,3.3rem);line-height:1.15;min-height:1.2em;overflow-wrap:anywhere}
-.prompt.name{font-family:var(--font-display);font-weight:700;color:var(--ink);font-size:clamp(1.6rem,6vw,2.3rem);white-space:normal}
+.prompt.name{font-family:var(--font-body);font-weight:700;color:var(--ink);font-size:clamp(1.5rem,5.5vw,2.1rem);white-space:normal}
 .answer{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
 .answer input{flex:1 1 220px;min-width:0;font:inherit;font-size:1.25rem;padding:10px 12px;border:2px solid #9fb0cc;border-radius:6px;background:#fff;color:var(--text)}
 .answer input.q{flex:0 0 92px}
@@ -126,7 +133,7 @@ del{text-decoration-color:var(--bad);text-decoration-thickness:2px}
 /* Flashcards */
 .flash{padding:28px 22px;min-height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;cursor:pointer}
 .flash .front{font-size:clamp(2.2rem,9vw,3.4rem)}
-.flash .front.name{font-family:var(--font-display);font-weight:700;color:var(--ink);font-size:clamp(1.6rem,6vw,2.3rem)}
+.flash .front.name{font-family:var(--font-body);font-weight:700;color:var(--ink);font-size:clamp(1.5rem,5.5vw,2.1rem)}
 .flash .back{font-family:var(--font-display);font-size:1.6rem;color:var(--hl-ink)}
 .flash .back.f{font-family:var(--font-body);font-size:2.2rem;color:var(--hl-ink)}
 
@@ -134,7 +141,7 @@ del{text-decoration-color:var(--bad);text-decoration-thickness:2px}
 .exam h2{font-size:1.05rem;margin:0 0 8px}
 .exam table td{padding:6px 6px}
 .exam td.given{width:42%;font-size:1.1rem}
-.exam td.given.nm{font-family:var(--font-display);font-size:1.15rem;color:var(--ink);font-weight:700}
+.exam td.given.nm{font-family:var(--font-body);font-size:1.05rem;color:var(--ink);font-weight:700}
 .exam input{width:100%;font:inherit;font-size:1.05rem;padding:7px 9px;border:1.5px solid #9fb0cc;border-radius:5px;background:#fff}
 .exam .pair{display:flex;gap:6px}
 .exam .pair input.q{width:78px;flex:0 0 78px}
@@ -144,6 +151,8 @@ del{text-decoration-color:var(--bad);text-decoration-thickness:2px}
 .grade{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
 .grade .big{font-family:var(--font-display);font-weight:700;font-size:3.2rem;line-height:1;color:var(--ink)}
 @media (max-width:520px){
+  nav{gap:0}
+  nav a{font-size:1.05rem;padding:2px 7px}
   body{font-size:16px}
   .card{padding:18px 14px}
   .exam td.given{width:46%}
@@ -169,7 +178,9 @@ del{text-decoration-color:var(--bad);text-decoration-thickness:2px}
 
   <!-- PRACTICA -->
   <section class="view" id="v-practica" aria-label="Practica">
-    <div class="controls">
+    <details class="controls" id="filters">
+      <summary><span class="sumlbl">Què practico:</span><span id="sumtxt"></span><span class="chev" aria-hidden="true"></span></summary>
+      <div class="cbody">
       <div class="cgroup">
         <p class="clabel" id="lbl-dir">Què et pregunto?<span>Tria'n una</span></p>
         <div class="chips" role="group" aria-labelledby="lbl-dir">
@@ -182,7 +193,9 @@ del{text-decoration-color:var(--bad);text-decoration-thickness:2px}
         <p class="clabel" id="lbl-fam">Quines famílies?<span id="fam-help"></span></p>
         <div class="chips" id="chips" role="group" aria-labelledby="lbl-fam"></div>
       </div>
-    </div>
+      <div class="row"><button type="button" class="primary" id="filters-done">Fet</button></div>
+      </div>
+    </details>
     <div class="paper card" id="qcard">
       <p class="ask" id="ask"></p>
       <div class="prompt" id="prompt"></div>
@@ -826,10 +839,20 @@ if (typeof module !== 'undefined') module.exports = { ITEMS: ITEMS, checkName: c
   document.querySelectorAll('[data-dir]').forEach(function (b) {
     b.addEventListener('click', function () { S.dir = b.dataset.dir; save(); renderDir(); next(); });
   });
-  function renderDir() { document.querySelectorAll('[data-dir]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.dir === S.dir)); }); }
+  function renderDir() { document.querySelectorAll('[data-dir]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.dir === S.dir)); }); renderSummary(); }
+  function renderSummary() {
+    var dirTxt = { mix: 'Barrejat', f2n: 'Fórmula → nom', n2f: 'Nom → fórmula' }[S.dir] || 'Barrejat';
+    var n = S.fams.length, famTxt;
+    if (n === Object.keys(FAMS).length) famTxt = 'totes les famílies';
+    else if (n <= 2) famTxt = S.fams.map(function (f) { return FAMS[f]; }).join(', ');
+    else famTxt = n + ' famílies';
+    $('sumtxt').textContent = dirTxt + ' · ' + famTxt;
+  }
+  $('filters-done').addEventListener('click', function () { $('filters').open = false; try { $('ans').focus({ preventScroll: true }); } catch (e) {} });
   function renderChips() {
     var c = $('chips'); c.innerHTML = '';
     var isAll = S.fams.length === Object.keys(FAMS).length;
+    renderSummary();
     $('fam-help').textContent = isAll ? "Ara surten totes. Toca'n una per practicar només aquella." : "Toca per afegir-ne o treure'n.";
     var all = document.createElement('button'); all.type = 'button'; all.className = 'chip opt all'; all.textContent = 'Totes';
     all.setAttribute('aria-pressed', String(isAll));

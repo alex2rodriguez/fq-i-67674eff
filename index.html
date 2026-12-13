@@ -155,8 +155,8 @@ del{text-decoration-color:var(--bad);text-decoration-thickness:2px}
 .grade{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
 .grade .big{font-family:var(--font-display);font-weight:700;font-size:3.2rem;line-height:1;color:var(--ink)}
 @media (max-width:520px){
-  nav{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;width:100%}
-  nav a{font-size:.9rem;padding:2px 1px;min-width:0}
+  nav{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;width:100%}
+  nav a{font-size:1rem;padding:2px 2px;min-width:0}
   body{font-size:16px}
   .card{padding:18px 14px}
   .exam td.given{width:46%}
@@ -167,6 +167,10 @@ del{text-decoration-color:var(--bad);text-decoration-thickness:2px}
   @keyframes pop{from{transform:translateY(4px);opacity:.4}to{transform:none;opacity:1}}
 }
 [hidden]{display:none!important}
+.oxsheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px 18px;margin-top:10px}
+.oxg .elx{display:inline-block;font-weight:700;color:var(--ink);background:#ffe97a;border-radius:3px;padding:0 8px;margin-bottom:4px}
+.oxg .elx.ring{border:2px solid var(--ink);border-radius:999px;padding:0 8px}
+.oxr{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:8px;padding:2px 0;border-bottom:1px dashed var(--line)}
 .ptwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:10px}
 .pt{display:grid;grid-template-columns:repeat(14,minmax(46px,1fr));gap:3px;min-width:680px}
 .pt .el{border:1px solid var(--line);border-radius:4px;padding:3px 2px;text-align:center;font-size:.72rem;line-height:1.25;background:#fff;color:var(--text)}
@@ -190,6 +194,7 @@ del{text-decoration-color:var(--bad);text-decoration-thickness:2px}
     <h1>Formulació inorgànica<small>Química · 1r de Batxillerat · nomenclatura en català</small></h1>
     <nav aria-label="Seccions">
       <a href="#apren" data-v="apren">Aprèn</a>
+      <a href="#xuletes" data-v="xuletes">Xuletes</a>
       <a href="#taula" data-v="taula">Taula</a>
       <a href="#memoritza" data-v="memoritza">Memoritza</a>
       <a href="#practica" data-v="practica">Practica</a>
@@ -265,7 +270,7 @@ del{text-decoration-color:var(--bad);text-decoration-thickness:2px}
   <section class="view learn" id="v-apren" aria-label="Aprèn">
     <div class="plain">
       <h2>El mètode en tres passos</h2>
-      <p>Gairebé tot es resol igual. Primer saps quina família és. Després saps les càrregues. Al final les creues. Només els noms especials de la <span class="hl">xuleta</span> s'han de memoritzar.</p>
+      <p>Gairebé tot es resol igual. Primer saps quina família és. Després saps les càrregues. Al final les creues. Només els noms especials de la <a href="#xuletes"><span class="hl">xuleta</span></a> s'han de memoritzar.</p>
       <div class="step"><div class="n">1</div><div>
         <h3>Quina família és?</h3>
         <div class="tbl"><table>
@@ -365,10 +370,20 @@ del{text-decoration-color:var(--bad);text-decoration-thickness:2px}
       </ul>
     </div>
 
+  </section>
+
+  <!-- XULETES -->
+  <section class="view learn" id="v-xuletes" aria-label="Xuletes">
     <div class="plain">
-      <h2>La xuleta <span class="hl">memoritzar</span></h2>
+      <h2>Noms especials <span class="hl">memoritzar</span></h2>
       <div class="tbl"><table id="xuleta"><thead><tr><th>Fórmula</th><th>Nom</th></tr></thead><tbody></tbody></table></div>
       <div class="row" style="margin-top:12px"><a href="#memoritza"><button type="button" class="primary">Repassa-la amb targetes</button></a></div>
+    </div>
+    <div class="plain">
+      <h2>Oxoàcids <span class="hl">memoritzar</span></h2>
+      <p>Els principals oxoàcids amb noms tradicionals. Els elements amb cercle (B, Si, P, As, Sb) tenen forma <b>meta</b> (menys aigua) i <b>orto</b> (més aigua). L'orto no s'escriu.</p>
+      <div class="oxsheet" id="oxosheet"></div>
+      <div class="row" style="margin-top:12px"><button type="button" class="primary" id="oxo-practice">Practica'ls escrivint</button></div>
     </div>
   </section>
 
@@ -1072,7 +1087,7 @@ if (typeof module !== 'undefined') module.exports = { ITEMS: ITEMS, checkName: c
   }
 
   /* routing */
-  var VIEWS = ['apren', 'taula', 'memoritza', 'practica', 'examen'];
+  var VIEWS = ['apren', 'xuletes', 'taula', 'memoritza', 'practica', 'examen'];
   function route() {
     var h = location.hash.replace('#', '');
     var v = VIEWS.indexOf(h) >= 0 ? h : 'practica';
@@ -1272,6 +1287,24 @@ if (typeof module !== 'undefined') module.exports = { ITEMS: ITEMS, checkName: c
     var tb = document.querySelector('#xuleta tbody'), html = '';
     MEMO.forEach(function (it) { html += '<tr><td>' + fmt(it.f, it.q) + '</td><td>' + it.names.filter(function (n, i) { return i === 0 || (it.id === 'elem:C' && i === 1); }).join(' / ') + '</td></tr>'; });
     tb.innerHTML = html;
+  })();
+
+  /* ---------- Oxoacid cheat sheet: her yellow page, same grouping ---------- */
+  (function () {
+    var ORDER = ['Cl', 'I', 'Br', 'B', 'N', 'S', 'Se', 'Te', 'Cr', 'Mn', 'C', 'Si', 'P', 'As', 'Sb'];
+    var RING = ['B', 'Si', 'P', 'As', 'Sb'];
+    var THIO = [['H2S2O2', 'àcid tiosulfurós'], ['H2S2O3', 'àcid tiosulfúric']];
+    function shown(a) { // her page writes the optional orto- as "(orto)"
+      var orto = ['H3BO3', 'H4SiO4'].indexOf(a[0]) >= 0 ? a[2].filter(function (n) { return /^àcid orto/.test(n); })[0] : null;
+      return orto ? orto.replace('àcid orto', 'àcid (orto)') : a[1];
+    }
+    $('oxosheet').innerHTML = ORDER.map(function (x) {
+      var rows = OXOACIDS.filter(function (a) { return /^H(\d*)([A-Z][a-z]?)/.exec(a[0])[2] === x; }).map(function (a) { return [a[0], shown(a)]; });
+      if (x === 'S') rows = rows.concat(THIO);
+      return '<div class="oxg"><span class="elx' + (RING.indexOf(x) >= 0 ? ' ring' : '') + '">' + x + '</span>' +
+        rows.map(function (r) { return '<div class="oxr"><span>' + fmt(r[0]) + '</span><span>' + esc(r[1]) + '</span></div>'; }).join('') + '</div>';
+    }).join('');
+    $('oxo-practice').addEventListener('click', function () { S.fams = ['oxoacid', 'tioacid']; S.scope = 'all'; save(); renderScope(); renderChips(); cur = null; location.hash = 'practica'; });
   })();
 
   /* ---------- Flashcards ---------- */

@@ -1,7 +1,8 @@
 // Offline cache for the formulation app. The version changes whenever a file changes.
-const CACHE = 'formulacio-f63df449fa';
+const CACHE = 'formulacio-402631d39c';
 const FILES = [
  "./",
+ ".nojekyll",
  "fonts/AtkinsonHyperlegible-400-latin-ext.woff2",
  "fonts/AtkinsonHyperlegible-400-latin.woff2",
  "fonts/AtkinsonHyperlegible-700-latin-ext.woff2",

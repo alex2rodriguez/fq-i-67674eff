@@ -155,8 +155,8 @@ del{text-decoration-color:var(--bad);text-decoration-thickness:2px}
 .grade{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
 .grade .big{font-family:var(--font-display);font-weight:700;font-size:3.2rem;line-height:1;color:var(--ink)}
 @media (max-width:520px){
-  nav{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;width:100%}
-  nav a{font-size:.98rem;padding:2px 2px;min-width:0}
+  nav{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;width:100%}
+  nav a{font-size:.9rem;padding:2px 1px;min-width:0}
   body{font-size:16px}
   .card{padding:18px 14px}
   .exam td.given{width:46%}
@@ -166,6 +166,22 @@ del{text-decoration-color:var(--bad);text-decoration-thickness:2px}
   .fb{animation:pop .18s ease-out}
   @keyframes pop{from{transform:translateY(4px);opacity:.4}to{transform:none;opacity:1}}
 }
+[hidden]{display:none!important}
+.ptwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:10px}
+.pt{display:grid;grid-template-columns:repeat(14,minmax(46px,1fr));gap:3px;min-width:680px}
+.pt .el{border:1px solid var(--line);border-radius:4px;padding:3px 2px;text-align:center;font-size:.72rem;line-height:1.25;background:#fff;color:var(--text)}
+.pt .el b{display:block;font-size:1.05rem;color:var(--ink);border-radius:3px}
+.pt .el.nm b,.cell.nm .sym{background:#ffe97a}.pt .el.m b,.cell.m .sym{background:#cfdcf5}.pt .el.md b,.cell.md .sym{background:#f0d3f8}
+.pt .gap{visibility:hidden}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.85rem;margin-top:8px}
+.legend span::before{content:"";display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.legend .nm::before{background:#ffe97a}.legend .m::before{background:#cfdcf5}.legend .md::before{background:#f0d3f8}
+.oxpick{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.oxpick .opt{min-width:64px;justify-content:center;font-weight:700}
+.cell{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:6px 12px;text-align:center;background:#fff;margin-top:6px}
+.cell .sym{display:block;font-size:1.6rem;font-weight:700;color:var(--ink);border-radius:4px;padding:0 6px}
+.cell .ox{font-weight:700;color:var(--ink)}
+.scope{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
 </style>
 </head>
 <body>
@@ -174,6 +190,7 @@ del{text-decoration-color:var(--bad);text-decoration-thickness:2px}
     <h1>Formulació inorgànica<small>Química · 1r de Batxillerat · nomenclatura en català</small></h1>
     <nav aria-label="Seccions">
       <a href="#apren" data-v="apren">Aprèn</a>
+      <a href="#taula" data-v="taula">Taula</a>
       <a href="#memoritza" data-v="memoritza">Memoritza</a>
       <a href="#practica" data-v="practica">Practica</a>
       <a href="#examen" data-v="examen">Examen</a>
@@ -185,6 +202,14 @@ del{text-decoration-color:var(--bad);text-decoration-thickness:2px}
     <details class="controls" id="filters">
       <summary><span class="sumlbl">Què practico:</span><span id="sumtxt"></span><span class="chev" aria-hidden="true"></span></summary>
       <div class="cbody">
+      <div class="cgroup">
+        <p class="clabel" id="lbl-scope">Quins compostos?<span>Tria'n una</span></p>
+        <div class="chips" role="group" aria-labelledby="lbl-scope">
+          <button type="button" class="dir opt" data-scope="all">Tots</button>
+          <button type="button" class="dir opt" data-scope="bin">Binaris</button>
+          <button type="button" class="dir opt" data-scope="tern">Ternaris</button>
+        </div>
+      </div>
       <div class="cgroup">
         <p class="clabel" id="lbl-dir">Què et pregunto?<span>Tria'n una</span></p>
         <div class="chips" role="group" aria-labelledby="lbl-dir">
@@ -313,9 +338,67 @@ del{text-decoration-color:var(--bad);text-decoration-thickness:2px}
     </div>
 
     <div class="plain">
+      <h2>Ternaris: oxoàcids</h2>
+      <p>Un oxoàcid és H + element central + O. L'H fa +I i l'O fa −II. Amb això calcules el nombre d'oxidació de l'element central: <span class="f">H<sub>2</sub>SO<sub>4</sub></span> → 2·(+1) + S + 4·(−2) = 0 → S és +6.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Si l'element en fa…</th><th>de menor a major</th></tr></thead>
+        <tbody>
+          <tr><td>quatre</td><td>àcid hipo…ós · …ós · …ic · per…ic</td></tr>
+          <tr><td>tres</td><td>àcid hipo…ós · …ós · …ic</td></tr>
+          <tr><td>dos</td><td>àcid …ós · …ic</td></tr>
+          <tr><td>un</td><td>àcid …ic</td></tr>
+        </tbody>
+      </table></div>
+      <p>Per escriure la fórmula: si el nombre d'oxidació és senar porta 1 H (<span class="f">HClO<sub>3</sub></span>). Si és parell, 2 H (<span class="f">H<sub>2</sub>SO<sub>4</sub></span>). Amb <b>B, Si, P, As i Sb</b> hi ha la forma <b>meta</b> (menys aigua) i la <b>orto</b> (més aigua). L'orto no s'escriu: <span class="f">HPO<sub>3</sub></span> metafosfòric, <span class="f">H<sub>3</sub>PO<sub>4</sub></span> fosfòric.</p>
+    </div>
+
+    <div class="plain">
+      <h2>Ternaris: sals</h2>
+      <ul>
+        <li><b>Oxisals.</b> Treu els H de l'àcid i posa-hi un metall. Canvia la terminació: <b>-ós → -it</b> i <b>-ic → -at</b>. <span class="hl">«Mentre l'ós es toca el pit, l'Enric agafa el bat»</span>. <span class="f">H<sub>2</sub>SO<sub>4</sub></span> → <span class="f">SO<sub>4</sub><sup>2−</sup></span> sulfat → <span class="f">Fe<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub></span> sulfat de ferro(III).</li>
+        <li>Cada H tret és una càrrega negativa de l'anió. Després creues com sempre. Si hi ha més d'un anió, va entre parèntesis.</li>
+        <li><b>Sals àcides.</b> L'àcid perd només una part dels H. Els que queden es diuen al nom: <span class="f">NaHCO<sub>3</sub></span> és <b>hidrogencarbonat de sodi</b>. <del>Bicarbonat de sodi</del> no val a l'examen. <span class="f">NH<sub>4</sub>H<sub>2</sub>PO<sub>4</sub></span> és dihidrogenfosfat d'amoni.</li>
+        <li><b>Diàcids.</b> Dues molècules d'àcid menys una d'aigua: <span class="f">H<sub>3</sub>PO<sub>4</sub></span> + <span class="f">H<sub>3</sub>PO<sub>4</sub></span> − <span class="f">H<sub>2</sub>O</span> = <span class="f">H<sub>4</sub>P<sub>2</sub>O<sub>7</sub></span>, àcid difosfòric.</li>
+        <li><b>Tioàcids.</b> Un O es canvia per un S, i no se simplifica: <span class="f">H<sub>2</sub>SO<sub>4</sub></span> → <span class="f">H<sub>2</sub>S<sub>2</sub>O<sub>3</sub></span>, àcid tiosulfúric.</li>
+        <li><b>Sals dobles.</b> Ordre alfabètic, al nom i a la fórmula: <span class="f">CaBrCl</span> bromur clorur de calci.</li>
+        <li><b>Sals hidratades.</b> Nom + prefix + hidratat: <span class="f">CuSO<sub>4</sub>·5H<sub>2</sub>O</span> sulfat de coure(II) pentahidratat.</li>
+      </ul>
+    </div>
+
+    <div class="plain">
       <h2>La xuleta <span class="hl">memoritzar</span></h2>
       <div class="tbl"><table id="xuleta"><thead><tr><th>Fórmula</th><th>Nom</th></tr></thead><tbody></tbody></table></div>
       <div class="row" style="margin-top:12px"><a href="#memoritza"><button type="button" class="primary">Repassa-la amb targetes</button></a></div>
+    </div>
+  </section>
+
+  <!-- TAULA -->
+  <section class="view" id="v-taula" aria-label="Taula">
+    <div class="chips" role="group" aria-label="Què et pregunto" style="margin-bottom:10px">
+      <button type="button" class="dir opt" data-tm="mix">Barrejat</button>
+      <button type="button" class="dir opt" data-tm="nom">Símbol → nom</button>
+      <button type="button" class="dir opt" data-tm="sim">Nom → símbol</button>
+      <button type="button" class="dir opt" data-tm="ox">Nombres d'oxidació</button>
+    </div>
+    <div class="paper card" id="tcard">
+      <p class="ask" id="t-ask"></p>
+      <div class="prompt" id="t-prompt"></div>
+      <div class="oxpick" id="t-ox" role="group" aria-label="Tria tots els nombres d'oxidació" style="margin-bottom:10px"></div>
+      <form class="answer" id="t-form" autocomplete="off">
+        <input id="t-ans" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="La teva resposta">
+        <button type="submit" class="primary" id="t-check">Comprova</button>
+      </form>
+      <div class="keys" id="t-keys"><button type="button" data-k="·" aria-label="Punt volat, com a beril·li">· <span class="kl">beril·li</span></button></div>
+      <div class="row" style="margin-top:8px"><button type="button" class="ghost" id="t-dunno">No ho sé</button></div>
+      <div id="t-fb"></div>
+    </div>
+    <div class="plain">
+      <div class="score-line" id="t-score"></div>
+      <details id="t-mapwrap" style="margin-top:10px"><summary><b>Mira la taula sencera</b></summary>
+        <div class="ptwrap"><div class="pt" id="t-map"></div></div>
+        <div class="legend"><span class="nm">no metall</span><span class="m">metall</span><span class="md">metal·loide</span></div>
+        <p class="muted" style="font-size:.85rem">És la teva taula, amb els teus colors. ± vol dir positiu i negatiu. L'oxigen fa −I només als peròxids.</p>
+      </details>
     </div>
   </section>
 
@@ -343,6 +426,11 @@ del{text-decoration-color:var(--bad);text-decoration-thickness:2px}
 
   <!-- EXAMEN -->
   <section class="view exam" id="v-examen" aria-label="Examen">
+    <div class="chips scope" role="group" aria-label="Tipus d'examen">
+      <button type="button" class="dir opt" data-escope="all">Tots</button>
+      <button type="button" class="dir opt" data-escope="bin">Binaris</button>
+      <button type="button" class="dir opt" data-escope="tern">Ternaris</button>
+    </div>
     <div class="plain">
       <div class="grade" id="grade"><span class="muted">Simulacre de 20 preguntes, com el full de l'examen. Cada resposta val 0,5. Si l'única falta és d'ortografia, val 0,25.</span></div>
     </div>
@@ -367,12 +455,18 @@ var R = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
 var PRE = ['', 'mono', 'di', 'tri', 'tetra', 'penta', 'hexa', 'hepta', 'octa'];
 var FAMS = {
   elem: 'Substàncies elementals', ion: 'Ions', hidracid: 'Hidràcids', hidesp: 'Hidrurs amb nom especial',
-  oxid: 'Òxids', perox: 'Peròxids', hidrox: 'Hidròxids', hidrur: 'Hidrurs metàl·lics', sal: 'Binaris acabats en -ur'
+  oxid: 'Òxids', perox: 'Peròxids', hidrox: 'Hidròxids', hidrur: 'Hidrurs metàl·lics', sal: 'Compostos acabats en -ur',
+  oxoacid: 'Oxoàcids', oxoanio: 'Ions poliatòmics', oxisal: 'Oxisals', salacida: 'Sals àcides', diacid: 'Diàcids',
+  tioacid: 'Tioàcids', saldoble: 'Sals dobles', hidratada: 'Sals hidratades'
 };
 function gcd(a, b) { return b ? gcd(b, a % b) : a; }
 function de(w) { return /^[aeiouàèéíïòóúüh]/i.test(w) ? "d'" + w : 'de ' + w; }
 function fmt(f, q) {
-  var h = f.replace(/\(aq\)/, '§').replace(/(\d+)/g, '<sub>$1</sub>').replace('§', '<span style="font-weight:400">(aq)</span>');
+  var h = f.split('·').map(function (p, i) {
+    var lead = '';
+    if (i > 0) { var m = /^(\d+)/.exec(p); if (m) { lead = m[1]; p = p.slice(lead.length); } }
+    return lead + p.replace(/\(aq\)/, '§').replace(/(\d+)/g, '<sub>$1</sub>').replace('§', '<span style="font-weight:400">(aq)</span>');
+  }).join('·');
   if (q) h += '<sup>' + q.replace('-', '−') + '</sup>';
   return '<span class="f">' + h + '</span>';
 }
@@ -633,6 +727,262 @@ ITEMS.forEach(function (it) {
     hints: { f2n: ['Ió negatiu d\'un sol element: acaba en -ur.', 'Com l\'anió d\'un compost binari: clorur, sulfur…'], n2f: ['Escriu el símbol i la càrrega a la casella petita.', x[0] + ' fa −' + x[1] + '.'] } });
 });
 
+/* ---------- Her table (hand-drawn, checked 2026-12-13) ---------- */
+// [symbol, name, oxidation numbers as she writes them, type nm/m/md, period, group]
+var TAULA = [
+  ['H', 'hidrogen', ['±I'], 'nm', 1, 1],
+  ['Li', 'liti', ['I'], 'm', 2, 1], ['Be', 'beril·li', ['II'], 'm', 2, 2],
+  ['Na', 'sodi', ['I'], 'm', 3, 1], ['Mg', 'magnesi', ['II'], 'm', 3, 2],
+  ['K', 'potassi', ['I'], 'm', 4, 1], ['Ca', 'calci', ['II'], 'm', 4, 2],
+  ['Cr', 'crom', ['II', 'III', 'VI'], 'm', 4, 6], ['Mn', 'manganès', ['II', 'III', 'IV', 'VI', 'VII'], 'm', 4, 7],
+  ['Fe', 'ferro', ['II', 'III'], 'm', 4, 8], ['Co', 'cobalt', ['II', 'III'], 'm', 4, 9], ['Ni', 'níquel', ['II', 'III'], 'm', 4, 10],
+  ['Cu', 'coure', ['I', 'II'], 'm', 4, 11], ['Zn', 'zinc', ['II'], 'm', 4, 12],
+  ['Rb', 'rubidi', ['I'], 'm', 5, 1], ['Sr', 'estronci', ['II'], 'm', 5, 2], ['Pd', 'pal·ladi', ['II', 'IV'], 'm', 5, 10],
+  ['Ag', 'plata', ['I'], 'm', 5, 11], ['Cd', 'cadmi', ['II'], 'm', 5, 12],
+  ['Cs', 'cesi', ['I'], 'm', 6, 1], ['Ba', 'bari', ['II'], 'm', 6, 2], ['Pt', 'platí', ['II', 'IV'], 'm', 6, 10],
+  ['Au', 'or', ['I', 'III'], 'm', 6, 11], ['Hg', 'mercuri', ['I', 'II'], 'm', 6, 12],
+  ['Fr', 'franci', ['I'], 'm', 7, 1], ['Ra', 'radi', ['II'], 'm', 7, 2],
+  ['B', 'bor', ['III'], 'md', 2, 13], ['C', 'carboni', ['II', '±IV'], 'nm', 2, 14], ['N', 'nitrogen', ['I', '±III', 'V'], 'nm', 2, 15],
+  ['O', 'oxigen', ['−II', '−I'], 'nm', 2, 16], ['F', 'fluor', ['−I'], 'nm', 2, 17],
+  ['Al', 'alumini', ['III'], 'm', 3, 13], ['Si', 'silici', ['±IV'], 'md', 3, 14], ['P', 'fòsfor', ['I', '±III', 'V'], 'nm', 3, 15],
+  ['S', 'sofre', ['±II', 'IV', 'VI'], 'nm', 3, 16], ['Cl', 'clor', ['±I', 'III', 'V', 'VII'], 'nm', 3, 17],
+  ['Ge', 'germani', ['II', 'IV'], 'md', 4, 14], ['As', 'arsènic', ['±III', 'V'], 'md', 4, 15], ['Se', 'seleni', ['±II', 'IV', 'VI'], 'nm', 4, 16],
+  ['Br', 'brom', ['±I', 'III', 'V', 'VII'], 'nm', 4, 17],
+  ['Sn', 'estany', ['II', 'IV'], 'm', 5, 14], ['Sb', 'antimoni', ['±III', 'V'], 'md', 5, 15], ['Te', 'tel·luri', ['±II', 'IV', 'VI'], 'md', 5, 16],
+  ['I', 'iode', ['±I', 'III', 'V', 'VII'], 'nm', 5, 17],
+  ['Pb', 'plom', ['II', 'IV'], 'm', 6, 14], ['Bi', 'bismut', ['±III', 'V'], 'm', 6, 15]
+].map(function (x) {
+  var ox = [];
+  x[2].forEach(function (t) {
+    var r = R.indexOf(t.replace(/^[±−]/, ''));
+    if (t[0] === '±') { ox.push(r); ox.push(-r); } else if (t[0] === '−') ox.push(-r); else ox.push(r);
+  });
+  return { s: x[0], n: x[1], oxTxt: x[2], ox: ox, t: x[3], p: x[4], g: x[5] };
+});
+var TIPUS = { nm: 'no metall', m: 'metall', md: 'metal·loide' };
+function elem(sym) { for (var i = 0; i < TAULA.length; i++) if (TAULA[i].s === sym) return TAULA[i]; return null; }
+function oxR(v) { return (v < 0 ? '−' : '') + R[Math.abs(v)]; }
+
+/* ---------- Ternaris ---------- */
+var TERN_FAMS = ['oxoacid', 'oxoanio', 'oxisal', 'salacida', 'diacid', 'tioacid', 'saldoble', 'hidratada'];
+// Oxoacids exactly as on her yellow page: [formula, name, other accepted names, anion key]
+var OXOACIDS = [
+  ['HClO', 'àcid hipoclorós', [], 'ClO'], ['HClO2', 'àcid clorós', [], 'ClO2'], ['HClO3', 'àcid clòric', [], 'ClO3'], ['HClO4', 'àcid perclòric', [], 'ClO4'],
+  ['HIO', 'àcid hipoiodós', [], 'IO'], ['HIO2', 'àcid iodós', [], 'IO2'], ['HIO3', 'àcid iòdic', [], 'IO3'], ['HIO4', 'àcid periòdic', [], 'IO4'],
+  ['HBrO', 'àcid hipobromós', [], 'BrO'], ['HBrO2', 'àcid bromós', [], 'BrO2'], ['HBrO3', 'àcid bròmic', [], 'BrO3'], ['HBrO4', 'àcid perbròmic', [], 'BrO4'],
+  ['HBO2', 'àcid metabòric', [], 'BO2'], ['H3BO3', 'àcid bòric', ['àcid ortobòric'], 'BO3'],
+  ['HNO2', 'àcid nitrós', [], 'NO2'], ['HNO3', 'àcid nítric', [], 'NO3'],
+  ['H2SO3', 'àcid sulfurós', [], 'SO3'], ['H2SO4', 'àcid sulfúric', [], 'SO4'],
+  ['H2SeO3', 'àcid selenós', [], 'SeO3'], ['H2SeO4', 'àcid selènic', [], 'SeO4'],
+  ['H2TeO3', 'àcid tel·lurós', [], 'TeO3'], ['H2TeO4', 'àcid tel·lúric', [], 'TeO4'],
+  ['H2CrO4', 'àcid cròmic', [], 'CrO4'], ['H2MnO4', 'àcid mangànic', [], 'MnO4m'], ['HMnO4', 'àcid permangànic', [], 'MnO4'],
+  ['H2CO2', 'àcid carbonós', [], null], ['H2CO3', 'àcid carbònic', [], 'CO3'],
+  ['H2SiO3', 'àcid metasilícic', [], 'SiO3'], ['H4SiO4', 'àcid silícic', ['àcid ortosilícic'], 'SiO4'],
+  ['H3PO3', 'àcid fosforós', [], 'PO3'], ['H3PO4', 'àcid fosfòric', ['àcid ortofosfòric'], 'PO4'],
+  ['HPO2', 'àcid metafosforós', [], null], ['HPO3', 'àcid metafosfòric', [], null],
+  ['H3AsO3', 'àcid arsenós', [], 'AsO3'], ['H3AsO4', 'àcid arsènic', [], 'AsO4'],
+  ['H3SbO3', 'àcid antimonós', [], 'SbO3'], ['H3SbO4', 'àcid antimònic', [], 'SbO4']
+];
+// Anions: [formula, charge, name, other names, parent acid formula, parent acid name]
+var OXAN = {
+  ClO: ['ClO', 1, 'hipoclorit'], ClO2: ['ClO2', 1, 'clorit'], ClO3: ['ClO3', 1, 'clorat'], ClO4: ['ClO4', 1, 'perclorat'],
+  IO: ['IO', 1, 'hipoiodit'], IO2: ['IO2', 1, 'iodit'], IO3: ['IO3', 1, 'iodat'], IO4: ['IO4', 1, 'periodat'],
+  BrO: ['BrO', 1, 'hipobromit'], BrO2: ['BrO2', 1, 'bromit'], BrO3: ['BrO3', 1, 'bromat'], BrO4: ['BrO4', 1, 'perbromat'],
+  BO2: ['BO2', 1, 'metaborat'], BO3: ['BO3', 3, 'borat', ['ortoborat']],
+  NO2: ['NO2', 1, 'nitrit'], NO3: ['NO3', 1, 'nitrat'],
+  SO3: ['SO3', 2, 'sulfit'], SO4: ['SO4', 2, 'sulfat'], SeO3: ['SeO3', 2, 'selenit'], SeO4: ['SeO4', 2, 'selenat'],
+  TeO3: ['TeO3', 2, 'tel·lurit'], TeO4: ['TeO4', 2, 'tel·lurat'],
+  CrO4: ['CrO4', 2, 'cromat'], MnO4m: ['MnO4', 2, 'manganat'], MnO4: ['MnO4', 1, 'permanganat'],
+  CO3: ['CO3', 2, 'carbonat'], SiO3: ['SiO3', 2, 'metasilicat'], SiO4: ['SiO4', 4, 'silicat', ['ortosilicat']],
+  PO3: ['PO3', 3, 'fosfit'], PO4: ['PO4', 3, 'fosfat', ['ortofosfat']], AsO3: ['AsO3', 3, 'arsenit'], AsO4: ['AsO4', 3, 'arsenat'],
+  SbO3: ['SbO3', 3, 'antimonit'], SbO4: ['SbO4', 3, 'antimonat'],
+  Cr2O7: ['Cr2O7', 2, 'dicromat', [], 'H2Cr2O7', 'àcid dicròmic'], P2O7: ['P2O7', 4, 'difosfat', ['pirofosfat'], 'H4P2O7', 'àcid difosfòric'],
+  S2O7: ['S2O7', 2, 'disulfat', [], 'H2S2O7', 'àcid disulfúric'], S2O3: ['S2O3', 2, 'tiosulfat', [], 'H2S2O3', 'àcid tiosulfúric'],
+  HCO3: ['HCO3', 1, 'hidrogencarbonat', [], 'H2CO3', 'àcid carbònic'], HSO4: ['HSO4', 1, 'hidrogensulfat', [], 'H2SO4', 'àcid sulfúric'],
+  HSO3: ['HSO3', 1, 'hidrogensulfit', [], 'H2SO3', 'àcid sulfurós'], H2PO4: ['H2PO4', 1, 'dihidrogenfosfat', [], 'H3PO4', 'àcid fosfòric'],
+  HPO4: ['HPO4', 2, 'hidrogenfosfat', [], 'H3PO4', 'àcid fosfòric'], HS: ['HS', 1, 'hidrogensulfur', [], 'H2S', 'àcid sulfhídric'],
+  HSe: ['HSe', 1, 'hidrogenselenur', ['hidrogenseleniur'], 'H2Se', 'àcid selenhídric']
+};
+OXOACIDS.forEach(function (a) { if (a[3]) { OXAN[a[3]][4] = a[0]; OXAN[a[3]][5] = a[1]; } });
+var CATX = { NH4: { n: 'amoni', c: [1], grp: true }, Rb: { n: 'rubidi', c: [1] }, Cs: { n: 'cesi', c: [1] } };
+function cation(sym) { return METALS[sym] || CATX[sym]; }
+function oxParse(f) { // HnXmOk -> counts
+  var m = /^H(\d*)([A-Z][a-z]?)(\d*)O(\d*)$/.exec(f);
+  return m ? { h: +(m[1] || 1), x: m[2], nx: +(m[3] || 1), o: +(m[4] || 1) } : null;
+}
+
+/* Oxoacids */
+OXOACIDS.forEach(function (a) {
+  var p = oxParse(a[0]), el = elem(p.x);
+  var ox = (2 * p.o - p.h) / p.nx;
+  var sibs = OXOACIDS.filter(function (b) { return oxParse(b[0]).x === p.x; });
+  var list = sibs.map(function (b) { var q = oxParse(b[0]); return fmt(b[0]) + ' ' + b[1].replace('àcid ', '') + ' (+' + ((2 * q.o - q.h) / q.nx) + ')'; }).join(', ');
+  var orto = ['B', 'Si', 'P', 'As', 'Sb'].indexOf(p.x) >= 0;
+  var calc = "L'H és +I i l'O és −II: " + p.h + ' × (+1) + ' + p.x + ' + ' + p.o + ' × (−2) = 0, per tant el ' + el.n + ' és +' + ox + '.';
+  var hRule = orto ? 'Amb B, Si, P, As i Sb hi ha la forma meta (menys aigua) i la orto (més aigua). L\'orto no es diu.' :
+    'Si el nombre d\'oxidació és senar porta 1 H. Si és parell, 2 H.';
+  var it = { id: 'oxoacid:' + a[0], fam: 'oxoacid', f: a[0], q: '', names: [a[1]].concat(a[2]), prompts: [a[1]], nTraps: [], fTraps: [], warnNames: [],
+    how: {
+      f2n: calc + ' Àcids del ' + el.n + ': ' + list + '. Nom: <i>' + a[1] + '</i>.',
+      n2f: 'La terminació diu que el ' + el.n + ' és +' + ox + '. ' + hRule + ' Després posa els O que calguin perquè sumi zero: ' + fmt(a[0]) + '. Àcids del ' + el.n + ': ' + list + '.'
+    },
+    hints: {
+      f2n: ['Oxoàcid: H + element + O. Calcula el nombre d\'oxidació de ' + p.x + ' (H +I, O −II).', p.x + ' és +' + ox + '. Ara tria hipo-…-ós, -ós, -ic o per-…-ic.'],
+      n2f: ['Primer: quin nombre d\'oxidació indica la terminació?', 'El ' + el.n + ' és +' + ox + '. ' + hRule]
+    } };
+  sibs.forEach(function (b) { if (b[0] !== a[0]) it.nTraps.push([b[1], 'Aquest nom és ' + fmt(b[0]) + '. Torna a calcular el nombre d\'oxidació del ' + el.n + '.']); });
+  add(it);
+});
+
+/* Polyatomic ions */
+['ClO', 'ClO2', 'ClO3', 'ClO4', 'BrO3', 'IO3', 'IO4', 'NO2', 'NO3', 'SO3', 'SO4', 'CO3', 'HCO3', 'HSO4', 'PO4', 'MnO4', 'CrO4', 'Cr2O7', 'S2O3'].forEach(function (k) {
+  var an = OXAN[k], q = (an[1] > 1 ? an[1] : '') + '-';
+  var nh = (/^H(\d*)/.exec(an[4]) || [0, '1'])[1] || '1';
+  add({ id: 'oxoanio:' + an[0] + q, fam: 'oxoanio', f: an[0], q: q, names: ['ió ' + an[2]].concat((an[3] || []).map(function (x) { return 'ió ' + x; })),
+    how: { f2n: "Ve de l'" + an[5] + ' (' + fmt(an[4]) + "). Treu-li els H: queda la càrrega negativa. -ós passa a -it i -ic passa a -at: <i>ió " + an[2] + '</i>.',
+      n2f: '<i>ió ' + an[2] + "</i> ve de l'" + an[5] + ' (' + fmt(an[4]) + '). Treu els H que toqui i cada H tret és una càrrega negativa: ' + fmt(an[0], q) + '.' },
+    hints: { f2n: ['És l\'àcid sense hidrògens. Quin àcid és?', "Ve de l'" + an[5] + '. Recorda: -ós → -it, -ic → -at.'],
+      n2f: ['Pensa en l\'àcid del qual ve.', "Ve de l'" + an[5] + ' (' + fmt(an[4]) + ').'] } });
+});
+
+/* Oxisals and acid salts */
+function addOxisal(sym, a, anKey, boost) {
+  var m = cation(sym), an = OXAN[anKey], q = an[1], g = gcd(a, q), nM = q / g, nA = a / g;
+  var multi = m.c.length > 1;
+  var catF = m.grp ? (nM > 1 ? '(' + sym + ')' + nM : sym) : sym + (nM > 1 ? nM : '');
+  var f = catF + (nA > 1 ? '(' + an[0] + ')' + nA : an[0]);
+  var fam = /^H/.test(anKey) ? 'salacida' : 'oxisal';
+  var id = fam + ':' + f;
+  for (var i = 0; i < ITEMS.length; i++) if (ITEMS[i].id === id) { if (boost) ITEMS[i].boost = boost; return; }
+  var metName = m.n + (multi ? '(' + R[a] + ')' : '');
+  var name = an[2] + ' ' + de(metName);
+  var it = { id: id, fam: fam, f: f, q: '', multi: multi, names: [name], prompts: [name], nTraps: [], fTraps: [], warnNames: [], boost: boost || 0 };
+  (an[3] || []).forEach(function (alt) { it.names.push(alt + ' ' + de(metName)); });
+  if (sym === 'NH4' && anKey === 'HS') {}
+  if (!multi) it.warnNames.push([an[2] + ' ' + de(m.n + '(' + R[a] + ')'), 'El ' + m.n + ' només té una càrrega (+' + a + '), per això no porta nombre romà.']);
+  else {
+    m.c.forEach(function (b) { if (b !== a) it.nTraps.push([an[2] + ' ' + de(m.n + '(' + R[b] + ')'), 'El nombre romà no és correcte. L\'anió és −' + q + ' i surt +' + a + ', per tant (' + R[a] + ').']); });
+    it.nTraps.push([an[2] + ' ' + de(m.n), 'Falta el nombre romà. El ' + m.n + ' pot tenir més d\'una càrrega.']);
+  }
+  var sw = /it$/.test(an[2]) ? an[2].replace(/it$/, 'at') : /at$/.test(an[2]) ? an[2].replace(/at$/, 'it') : null;
+  if (sw) it.nTraps.push([sw + ' ' + de(metName), /it$/.test(an[2]) ?
+    "Acaba en -it perquè ve d'un àcid en -ós (" + an[5] + "). «Mentre l'ós es toca el pit, l'Enric agafa el bat»." :
+    "Acaba en -at perquè ve d'un àcid en -ic (" + an[5] + "). «Mentre l'ós es toca el pit, l'Enric agafa el bat»."]);
+  if (anKey === 'HCO3') {
+    it.nTraps.push(['bicarbonat ' + de(metName), '«Bicarbonat» és el nom del carrer. A l\'examen no val: es diu <b>' + name + '</b>.']);
+    it.nTraps.push(['carbonat àcid ' + de(metName), 'Es diu <b>' + name + '</b>: hidrogen + carbonat, tot junt.']);
+  }
+  if (/^(di)?hidrogen/.test(an[2])) it.warnNames.push([an[2].replace('hidrogen', 'hidrogen ') + ' ' + de(metName), 'Gairebé: s\'escriu tot junt, <b>' + an[2] + '</b>.']);
+  if (fam === 'salacida') it.nTraps.push([an[2].replace(/^(di)?hidrogen/, '') + ' ' + de(metName), 'Aquesta sal conserva hidrogen(s) de l\'àcid, i el nom ho ha de dir: <b>' + name + '</b>.']);
+  if (nA > 1) it.fTraps.push([catF + an[0] + nA, 'bad', "Falten els parèntesis: si hi ha més d'un " + an[0] + ', el grup va entre parèntesis, ' + fmt(f) + '.']);
+  if (g > 1) {
+    var un = (m.grp ? '(' + sym + ')' + q : sym + (q > 1 ? q : '')) + '(' + an[0] + ')' + a;
+    it.fTraps.push([un, 'bad', 'Cal simplificar: queda ' + fmt(f) + '.']);
+  }
+  if (nM !== nA) {
+    var swf = (m.grp ? (nA > 1 ? '(' + sym + ')' + nA : sym) : sym + (nA > 1 ? nA : '')) + (nM > 1 ? '(' + an[0] + ')' + nM : an[0]);
+    it.fTraps.push([swf, 'bad', "Has creuat al revés. El subíndex del metall és la càrrega de l'anió, i el de l'anió és la càrrega del metall."]);
+  }
+  var nh = +((/^H(\d*)/.exec(an[4]) || [0, '1'])[1] || 1);
+  var orig = fam === 'salacida' ?
+    "L'anió " + fmt(an[0], (q > 1 ? q : '') + '-') + ' ve de l\'' + an[5] + ' (' + fmt(an[4]) + '), que perd només ' + q + ' H. Els H que queden es diuen al nom: <i>' + an[2] + '</i>.' :
+    "L'anió " + fmt(an[0], (q > 1 ? q : '') + '-') + ' ve de l\'' + an[5] + ' (' + fmt(an[4]) + '): sense els ' + nh + ' H, té càrrega −' + q + '. ' + (/it$/.test(an[2]) ? '-ós → -it' : '-ic → -at') + ': <i>' + an[2] + '</i>.';
+  var cross = ' ' + (m.grp ? 'NH₄⁺' : sym) + ' és +' + a + '. Les càrregues s\'han d\'anul·lar: ' + nM + ' × (+' + a + ') + ' + nA + ' × (−' + q + ') = 0 → ' + fmt(f) + '.' + (g > 1 ? ' Creuant surt el doble i se simplifica.' : '');
+  var nameLine = ' Nom: <i>' + name + '</i>.' + (multi ? '' : ' El ' + m.n + ' només té una càrrega, per això no porta nombre romà.');
+  var f2nCalc = multi ? ' Per saber la càrrega del ' + m.n + ': ' + nA + ' × (−' + q + ') = −' + nA * q + ', repartit entre ' + nM + ' → +' + a + ' (' + R[a] + ').' : '';
+  if (anKey === 'HCO3') nameLine += ' <b>Mai «bicarbonat»</b>: és el nom del carrer i a l\'examen no val.';
+  it.how = { f2n: orig + f2nCalc + cross + nameLine, n2f: orig + cross + nameLine };
+  it.hints = {
+    f2n: [fam === 'salacida' ? 'Sal àcida: l\'anió encara té H. El nom comença per hidrogen- o dihidrogen-.' : 'Oxisal: metall + anió d\'un oxoàcid. Quin àcid hi ha darrere de ' + fmt(an[0]) + '?',
+      'Ve de l\'' + an[5] + '. ' + (multi ? 'Calcula la càrrega del ' + m.n + ' per posar el nombre romà.' : 'El ' + m.n + ' només té una càrrega: sense nombre romà.')],
+    n2f: ['L\'anió ' + an[2] + ' ve de l\'' + an[5] + ' (' + fmt(an[4]) + ').', fmt(an[0], (q > 1 ? q : '') + '-') + ' i ' + (m.grp ? 'NH₄⁺' : sym + ' +' + a) + '. Ara creua.']
+  };
+  add(it);
+}
+// Every compound on her practice sheets and in her notes
+[['Cu', 2, 'CrO4'], ['Ca', 2, 'BrO3'], ['K', 1, 'IO3'], ['Na', 1, 'SO3'], ['Fe', 2, 'NO3'], ['Na', 1, 'MnO4'], ['Ni', 2, 'PO4'], ['K', 1, 'ClO4'],
+ ['Ca', 2, 'CO3'], ['Li', 1, 'HSO4'], ['Ag', 1, 'NO2'], ['NH4', 1, 'IO4'], ['Au', 1, 'AsO4'], ['Ba', 2, 'PO4'], ['Hg', 2, 'SO3'], ['Na', 1, 'ClO'],
+ ['Ba', 2, 'HS'], ['Sn', 2, 'IO3'], ['Rb', 1, 'NO3'], ['Na', 1, 'SO4'], ['Fe', 3, 'SO4'], ['Ba', 2, 'SO4'], ['Ag', 1, 'NO3'], ['NH4', 1, 'NO3'],
+ ['Ca', 2, 'NO2'], ['Li', 1, 'PO4'], ['K', 1, 'MnO4'], ['Na', 1, 'CO3'], ['Zn', 2, 'CrO4'], ['K', 1, 'Cr2O7'], ['Cd', 2, 'SO3'],
+ ['K', 1, 'ClO3'], ['Ba', 2, 'SiO3'], ['Fe', 2, 'BrO4'], ['Al', 3, 'SO4'], ['Pb', 4, 'CO3'], ['K', 1, 'NO3'], ['K', 1, 'HS'], ['Ca', 2, 'HSe'],
+ ['NH4', 1, 'H2PO4'], ['K', 1, 'MnO4m'], ['NH4', 1, 'SO4'], ['NH4', 1, 'PO4'], ['Na', 1, 'S2O3'], ['Na', 1, 'P2O7'], ['K', 1, 'S2O7']
+].forEach(function (x) { addOxisal(x[0], x[1], x[2]); });
+addOxisal('Na', 1, 'HCO3', 6); // she asked for this one often
+// More practice: each anion with four cations, rotating through the list
+var CATS = [['Na', 1], ['K', 1], ['Ca', 2], ['Mg', 2], ['Al', 3], ['Fe', 2], ['Fe', 3], ['Cu', 2], ['NH4', 1], ['Ba', 2], ['Pb', 2], ['Zn', 2], ['Ag', 1], ['Sn', 4], ['Co', 3], ['Ni', 2], ['Li', 1], ['Cu', 1], ['Pb', 4], ['Hg', 2]];
+['ClO', 'ClO2', 'ClO3', 'ClO4', 'IO', 'IO3', 'IO4', 'BrO', 'BrO2', 'BrO3', 'NO2', 'NO3', 'SO3', 'SO4', 'SeO3', 'SeO4', 'TeO4', 'CrO4', 'MnO4', 'CO3', 'SiO3', 'PO3', 'PO4', 'AsO4', 'BO3', 'Cr2O7']
+  .forEach(function (k, i) { for (var j = 0; j < 4; j++) { var c = CATS[(i * 3 + j * 5) % CATS.length]; addOxisal(c[0], c[1], k); } });
+[['HCO3', ['K', 1], ['Ca', 2], ['Mg', 2], ['NH4', 1], ['Ba', 2]], ['HSO4', ['Na', 1], ['K', 1], ['Ca', 2], ['Fe', 2]], ['HSO3', ['Na', 1], ['K', 1], ['Ca', 2]],
+ ['H2PO4', ['Na', 1], ['K', 1], ['Ca', 2]], ['HPO4', ['Na', 1], ['K', 1], ['Ca', 2], ['NH4', 1]], ['HS', ['Na', 1], ['NH4', 1], ['Fe', 2]], ['HSe', ['Na', 1], ['K', 1]]
+].forEach(function (x) { x.slice(1).forEach(function (c) { addOxisal(c[0], c[1], x[0]); }); });
+
+/* Diacids, thioacids, double salts, hydrated salts (from her notes) */
+function addPlain(id, fam, f, names, how, hints, fTraps, nTraps) {
+  add({ id: id, fam: fam, f: f, q: '', names: names, prompts: [names[0]], how: how, hints: hints, fTraps: fTraps || [], nTraps: nTraps || [], warnNames: [] });
+}
+[['H4P2O7', ['àcid difosfòric', 'àcid pirofosfòric'], 'H3PO4', 'àcid fosfòric', 'H6P2O8'],
+ ['H2S2O7', ['àcid disulfúric'], 'H2SO4', 'àcid sulfúric', 'H4S2O8'],
+ ['H2Cr2O7', ['àcid dicròmic'], 'H2CrO4', 'àcid cròmic', 'H4Cr2O8']].forEach(function (x) {
+  var how = 'Dues molècules de l\'' + x[3] + ' menys una d\'aigua: ' + fmt(x[2]) + ' + ' + fmt(x[2]) + ' − ' + fmt('H2O') + ' = ' + fmt(x[0]) + '. Nom: prefix di- + nom de l\'àcid, <i>' + x[1][0] + '</i>.';
+  addPlain('diacid:' + x[0], 'diacid', x[0], x[1], { f2n: how, n2f: how },
+    { f2n: ['Diàcid: dues molècules d\'un àcid menys una d\'aigua.', 'Divideix per dos i suma l\'aigua: ve de ' + fmt(x[2]) + '.'], n2f: ['Escriu dues vegades ' + fmt(x[2]) + ' i suma-les.', 'Ara treu ' + fmt('H2O') + ': 2 H i 1 O.'] },
+    [[x[4], 'bad', 'Falta treure la molècula d\'aigua: ' + fmt(x[4]) + ' − ' + fmt('H2O') + ' = ' + fmt(x[0]) + '.']],
+    [[x[1][0].replace('àcid di', 'àcid '), 'Aquest seria ' + fmt(x[2]) + '. Aquí hi ha dos àtoms de ' + x[0].match(/[A-Z][a-z]?/g)[1] + ': prefix di-.']]);
+});
+[['H2S2O3', 'àcid tiosulfúric', 'H2SO4', 'àcid sulfúric'], ['H2S2O2', 'àcid tiosulfurós', 'H2SO3', 'àcid sulfurós'], ['H2CO2S', 'àcid tiocarbònic', 'H2CO3', 'àcid carbònic']].forEach(function (x) {
+  var how = 'Tioàcid: un O de l\'' + x[3] + ' (' + fmt(x[2]) + ') es canvia per un S. Queda ' + fmt(x[0]) + '. No se simplifica.';
+  addPlain('tioacid:' + x[0], 'tioacid', x[0], [x[1]], { f2n: how, n2f: how },
+    { f2n: ['Tio- vol dir que un O s\'ha canviat per un S.', 'Torna a posar l\'O al lloc del S: surt ' + fmt(x[2]) + ', l\'' + x[3] + '.'], n2f: ['Escriu primer l\'' + x[3] + ': ' + fmt(x[2]) + '.', 'Canvia un O per un S, i no simplifiquis.'] },
+    [], [[x[3], 'Hi ha un S en lloc d\'un O: és un tioàcid, <i>' + x[1] + '</i>.']]);
+});
+[['PCl3O', ['triclorur òxid de fòsfor']], ['BiClO', ['clorur òxid de bismut']], ['CaBrCl', ['bromur clorur de calci']],
+ ['BeLiCl3', ['clorur de beril·li i liti']], ['AuLiS2', ['sulfur de liti i or(III)']], ['CuZnO2', ['òxid de coure(II) i zinc']]].forEach(function (x) {
+  var how = 'Sal doble: hi ha més d\'un element positiu o negatiu. S\'escriuen per ordre alfabètic, al nom i a la fórmula: ' + fmt(x[0]) + ' → <i>' + x[1][0] + '</i>.';
+  addPlain('saldoble:' + x[0], 'saldoble', x[0], x[1], { f2n: how, n2f: how },
+    { f2n: ['Sal doble: ordre alfabètic al nom.', 'Anomena cada part amb la seva terminació (-ur, òxid) i uneix-les.'], n2f: ['Sal doble: els símbols per ordre alfabètic.', 'Primer els positius, després els negatius, cada grup en ordre alfabètic.'] });
+});
+[['BF3·2H2O', 'trifluorur de bor dihidratat', 'BF3'], ['CaCl2·8H2O', 'clorur de calci octahidratat', 'CaCl2'],
+ ['CuSO4·5H2O', 'sulfat de coure(II) pentahidratat', 'CuSO4'], ['FeCl3·6H2O', 'clorur de ferro(III) hexahidratat', 'FeCl3'],
+ ['MgSO4·7H2O', 'sulfat de magnesi heptahidratat', 'MgSO4'], ['CaSO4·2H2O', 'sulfat de calci dihidratat', 'CaSO4'],
+ ['Na2CO3·10H2O', 'carbonat de sodi decahidratat', 'Na2CO3']].forEach(function (x) {
+  var n = x[0].split('·')[1].replace('H2O', '');
+  var how = 'Sal hidratada: nom del compost + prefix amb el nombre de molècules d\'aigua + hidratat. Aquí hi ha ' + n + ' ' + fmt('H2O') + ': <i>' + x[1] + '</i>. A la fórmula, l\'aigua va darrere d\'un punt: ' + fmt(x[0]) + '.';
+  addPlain('hidratada:' + x[0], 'hidratada', x[0], [x[1]], { f2n: how, n2f: how },
+    { f2n: ['Primer anomena la sal sense l\'aigua.', 'Hi ha ' + n + ' molècules d\'aigua: posa el prefix i -hidratat.'], n2f: ['Escriu la sal i després ·nH₂O. Fes servir el botó ·.', 'El prefix diu ' + n + ' aigües: ·' + n + 'H₂O.'] },
+    [[x[2], 'bad', 'Falta l\'aigua d\'hidratació: ' + fmt(x[0]) + '.']]);
+});
+ITEMS.forEach(function (it) { if (it.id === 'sal:(NH4)2S') it.names.push('sulfur amònic'); });
+
+/* Binary or ternary: the teacher's ternary sheet counts elements (HCN, Al(OH)3 and (NH4)2S are on it) */
+ITEMS.forEach(function (it) {
+  var els = (it.f.replace('(aq)', '').match(/[A-Z][a-z]?/g) || []).filter(function (v, i, a) { return a.indexOf(v) === i; });
+  it.tern = TERN_FAMS.indexOf(it.fam) >= 0 || els.length >= 3;
+});
+
+/* Table quiz checking */
+function checkElemName(el, raw) {
+  var s = nn(raw), acc = nn(el.n);
+  if (s === acc) return { lvl: 'ok' };
+  if (s.replace(/l\.l/g, 'l·l') === acc) return { lvl: 'warn', msg: "Gairebé perfecte: s'escriu amb punt volat (l·l), no amb un punt normal." };
+  if (strip(s.replace(/l\.l/g, 'l·l')) === strip(acc) || strip(s).replace(/l\.?l/g, 'll') === strip(acc).replace(/l·l/g, 'll')) return { lvl: 'warn', msg: "És correcte, però hi ha una falta d'ortografia. S'escriu <b>" + el.n + '</b>.' };
+  return { lvl: 'bad' };
+}
+function checkElemSym(el, raw) {
+  var s = raw.trim();
+  if (s === el.s) return { lvl: 'ok' };
+  if (s.toLowerCase() === el.s.toLowerCase()) return { lvl: 'bad', msg: 'Compte amb les majúscules: la primera lletra va en majúscula i la segona en minúscula, ' + el.s + '.' };
+  return { lvl: 'bad' };
+}
+function checkElemOx(el, picked) {
+  var miss = el.ox.filter(function (v) { return picked.indexOf(v) < 0; });
+  var extra = picked.filter(function (v) { return el.ox.indexOf(v) < 0; });
+  if (!miss.length && !extra.length) return { lvl: 'ok' };
+  var msg = [];
+  if (miss.length) msg.push('Et falten: ' + miss.map(oxR).join(', ') + '.');
+  if (extra.length) msg.push('Sobren: ' + extra.map(oxR).join(', ') + '.');
+  return { lvl: 'bad', msg: msg.join(' ') };
+}
+
 /* ---------- Answer checking ---------- */
 var SUBS = '₀₁₂₃₄₅₆₇₈₉', SUPS = '⁰¹²³⁴⁵⁶⁷⁸⁹';
 function deScript(s) {
@@ -647,7 +997,7 @@ function nn(s) {
 }
 function strip(s) { return s.normalize('NFD').replace(/[̀-ͯ]/g, ''); }
 function elideFix(s) { return s.replace(/\bde ([aeiouàèéíòóúh])/g, "d'$1"); }
-function nf(s) { return deScript(s).replace(/\s+/g, '').replace(/\^/g, '').replace(/\(aq\)/i, '(aq)'); }
+function nf(s) { return deScript(s).replace(/\s+/g, '').replace(/\^/g, '').replace(/\(aq\)/i, '(aq)').replace(/[.*•∙‧]/g, '·'); }
 function nq(s) {
   var r = deScript(s).replace(/\s+/g, '').replace(/\^/g, '').replace(/[()]/g, '');
   var m = /^([+-]?)(\d*)([+-]?)$/.exec(r);
@@ -690,7 +1040,7 @@ function checkFormula(it, raw, rawQ) {
   return { lvl: 'bad' };
 }
 var MEMO = ITEMS.filter(function (it) { return it.memo; });
-if (typeof module !== 'undefined') module.exports = { ITEMS: ITEMS, checkName: checkName, checkFormula: checkFormula, MEMO: MEMO, FAMS: FAMS };
+if (typeof module !== 'undefined') module.exports = { ITEMS: ITEMS, checkName: checkName, checkFormula: checkFormula, MEMO: MEMO, FAMS: FAMS, TAULA: TAULA, checkElemName: checkElemName, checkElemSym: checkElemSym, checkElemOx: checkElemOx, TERN_FAMS: TERN_FAMS };
 </script>
 
 <script>
@@ -698,7 +1048,13 @@ if (typeof module !== 'undefined') module.exports = { ITEMS: ITEMS, checkName: c
 (function () {
   var KEY = 'fq-inorg-v1';
   var S = { b: {}, dir: 'mix', fams: Object.keys(FAMS), today: '', okToday: 0, nToday: 0, streak: 0, exams: [], fcSide: 'f' };
+  S.scope = 'all'; S.escope = 'all'; S.tm = 'mix';
   try { var saved = JSON.parse(localStorage.getItem(KEY) || 'null'); if (saved) for (var k in saved) S[k] = saved[k]; } catch (e) {}
+  // 2026-12-13: new families. If she had every old family on, turn the new ones on too.
+  var OLD9 = ['elem', 'ion', 'hidracid', 'hidesp', 'oxid', 'perox', 'hidrox', 'hidrur', 'sal'];
+  if (OLD9.every(function (f) { return S.fams.indexOf(f) >= 0; }) && !S.fams.some(function (f) { return TERN_FAMS.indexOf(f) >= 0; })) S.fams = Object.keys(FAMS);
+  S.fams = S.fams.filter(function (f) { return FAMS[f]; });
+  function inScope(it, sc) { return sc === 'all' || (sc === 'tern' ? it.tern : !it.tern); }
   var d = new Date().toISOString().slice(0, 10);
   if (S.today !== d) { S.today = d; S.okToday = 0; S.nToday = 0; }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
@@ -716,7 +1072,7 @@ if (typeof module !== 'undefined') module.exports = { ITEMS: ITEMS, checkName: c
   }
 
   /* routing */
-  var VIEWS = ['apren', 'memoritza', 'practica', 'examen'];
+  var VIEWS = ['apren', 'taula', 'memoritza', 'practica', 'examen'];
   function route() {
     var h = location.hash.replace('#', '');
     var v = VIEWS.indexOf(h) >= 0 ? h : 'practica';
@@ -725,22 +1081,29 @@ if (typeof module !== 'undefined') module.exports = { ITEMS: ITEMS, checkName: c
     if (v === 'practica' && !cur) next();
     if (v === 'examen' && !exam) newExam();
     if (v === 'memoritza' && !fcDeck) fcStart();
+    if (v === 'taula' && !tCur) tNext();
   }
   window.addEventListener('hashchange', route);
 
   /* ---------- Practice ---------- */
   var cur = null, curDir = 'f2n', curPrompt = '', hinted = 0, answered = false, recent = [], requeue = [], counter = 0;
-  function eligible() { return ITEMS.filter(function (it) { return S.fams.indexOf(it.fam) >= 0; }); }
+  function eligible() { return ITEMS.filter(function (it) { return S.fams.indexOf(it.fam) >= 0 && inScope(it, S.scope); }); }
   function next() {
     counter++;
     var pool = eligible();
     if (!pool.length) { S.fams = Object.keys(FAMS); renderChips(); pool = eligible(); }
     var chosen = null, dir = null;
+    // NaHCO3 comes up often: she asked for it
+    var boosted = pool.filter(function (i) { return i.boost; });
+    if (boosted.length && Math.random() < 0.1) {
+      var bi = boosted[0], bd = S.dir === 'mix' ? pick(['f2n', 'n2f']) : S.dir;
+      if (recent.indexOf(bi.id + '|' + bd) < 0) { chosen = bi; dir = bd; }
+    }
     var due = requeue.findIndex(function (r) { return r.at <= counter; });
-    if (due >= 0) {
+    if (!chosen && due >= 0) {
       var r = requeue.splice(due, 1)[0];
       var it0 = ITEMS.find(function (i) { return i.id === r.id; });
-      if (it0 && S.fams.indexOf(it0.fam) >= 0 && (S.dir === 'mix' || S.dir === r.dir)) { chosen = it0; dir = r.dir; }
+      if (it0 && pool.indexOf(it0) >= 0 && (S.dir === 'mix' || S.dir === r.dir)) { chosen = it0; dir = r.dir; }
     }
     if (!chosen) {
       var fams = S.fams.filter(function (f) { return pool.some(function (i) { return i.fam === f; }); });
@@ -778,7 +1141,7 @@ if (typeof module !== 'undefined') module.exports = { ITEMS: ITEMS, checkName: c
     $('keys').hidden = curDir !== 'n2f';
     document.querySelectorAll('#keys [data-k="·"],#keys [data-k="\'"]').forEach(function (b) { b.hidden = true; });
     if (curDir === 'f2n') { $('keys').hidden = false; document.querySelectorAll('#keys button').forEach(function (b) { b.hidden = ['·', "'"].indexOf(b.dataset.k) < 0; }); }
-    else document.querySelectorAll('#keys button').forEach(function (b) { b.hidden = ['·', "'"].indexOf(b.dataset.k) >= 0; });
+    else document.querySelectorAll('#keys button').forEach(function (b) { b.hidden = b.dataset.k === "'" || (b.dataset.k === '·' && it.f.indexOf('·') < 0); });
     $('keynote').hidden = curDir !== 'f2n';
     $('preview').innerHTML = '';
     $('hintbox').innerHTML = '';
@@ -852,30 +1215,38 @@ if (typeof module !== 'undefined') module.exports = { ITEMS: ITEMS, checkName: c
     b.addEventListener('click', function () { S.dir = b.dataset.dir; save(); renderDir(); next(); });
   });
   function renderDir() { document.querySelectorAll('[data-dir]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.dir === S.dir)); }); renderSummary(); }
+  function famsInScope() { return Object.keys(FAMS).filter(function (f) { return ITEMS.some(function (i) { return i.fam === f && inScope(i, S.scope); }); }); }
   function renderSummary() {
     var dirTxt = { mix: 'Barrejat', f2n: 'Fórmula → nom', n2f: 'Nom → fórmula' }[S.dir] || 'Barrejat';
-    var n = S.fams.length, famTxt;
-    if (n === Object.keys(FAMS).length) famTxt = 'totes les famílies';
-    else if (n <= 2) famTxt = S.fams.map(function (f) { return FAMS[f]; }).join(', ');
+    var scTxt = { all: 'Tots', bin: 'Binaris', tern: 'Ternaris' }[S.scope];
+    var vis = famsInScope(), on = S.fams.filter(function (f) { return vis.indexOf(f) >= 0; }), n = on.length, famTxt;
+    if (n === vis.length) famTxt = 'totes les famílies';
+    else if (n <= 2) famTxt = on.map(function (f) { return FAMS[f]; }).join(', ');
     else famTxt = n + ' famílies';
-    $('sumtxt').textContent = dirTxt + ' · ' + famTxt;
+    $('sumtxt').textContent = scTxt + ' · ' + dirTxt + ' · ' + famTxt;
   }
+  function renderScope() { document.querySelectorAll('[data-scope]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.scope === S.scope)); }); }
+  document.querySelectorAll('[data-scope]').forEach(function (b) {
+    b.addEventListener('click', function () { S.scope = b.dataset.scope; S.fams = Object.keys(FAMS); save(); renderScope(); renderChips(); next(); });
+  });
   $('filters-done').addEventListener('click', function () { $('filters').open = false; try { $('ans').focus({ preventScroll: true }); } catch (e) {} });
   function renderChips() {
     var c = $('chips'); c.innerHTML = '';
-    var isAll = S.fams.length === Object.keys(FAMS).length;
+    var vis = famsInScope();
+    function allOn() { return vis.every(function (f) { return S.fams.indexOf(f) >= 0; }); }
+    var isAll = allOn();
     renderSummary();
     $('fam-help').textContent = isAll ? "Ara surten totes. Toca'n una per practicar només aquella." : "Toca per afegir-ne o treure'n.";
     var all = document.createElement('button'); all.type = 'button'; all.className = 'chip opt all'; all.textContent = 'Totes';
     all.setAttribute('aria-pressed', String(isAll));
     all.addEventListener('click', function () { S.fams = Object.keys(FAMS); save(); renderChips(); next(); });
     c.appendChild(all);
-    Object.keys(FAMS).forEach(function (f) {
+    vis.forEach(function (f) {
       var b = document.createElement('button'); b.type = 'button'; b.className = 'chip opt'; b.textContent = FAMS[f];
       b.setAttribute('aria-pressed', String(!isAll && S.fams.indexOf(f) >= 0));
       b.addEventListener('click', function () {
-        if (S.fams.length === Object.keys(FAMS).length) S.fams = [f];
-        else if (S.fams.indexOf(f) >= 0) { S.fams = S.fams.filter(function (x) { return x !== f; }); if (!S.fams.length) S.fams = Object.keys(FAMS); }
+        if (allOn()) S.fams = [f];
+        else if (S.fams.indexOf(f) >= 0) { S.fams = S.fams.filter(function (x) { return x !== f; }); if (!S.fams.some(function (x) { return vis.indexOf(x) >= 0; })) S.fams = Object.keys(FAMS); }
         else S.fams.push(f);
         save(); renderChips(); next();
       });
@@ -935,14 +1306,117 @@ if (typeof module !== 'undefined') module.exports = { ITEMS: ITEMS, checkName: c
   $('fc-f').addEventListener('click', function () { fcSide('f'); });
   $('fc-n').addEventListener('click', function () { fcSide('n'); });
 
+  /* ---------- Table quiz ---------- */
+  var tCur = null, tMode = 'nom', tDone = false, tRecent = [], tPicked = [], tReq = [], tCount = 0;
+  var OXV = [-4, -3, -2, -1, 1, 2, 3, 4, 5, 6, 7];
+  function tKey(el, md) { return 'taula:' + el.s + '|' + md; }
+  function cellHtml(el, showOx) {
+    return '<span class="cell ' + el.t + '"><span class="sym">' + el.s + '</span>' + esc(el.n) +
+      (showOx ? '<br><span class="ox">' + el.oxTxt.join(', ') + '</span>' : '') + '<br><span class="muted" style="font-size:.8rem">' + TIPUS[el.t] + '</span></span>';
+  }
+  function tNext() {
+    tCount++;
+    var modes = S.tm === 'mix' ? ['nom', 'sim', 'ox'] : [S.tm];
+    var ch = null, md = null;
+    var due = tReq.findIndex(function (r) { return r.at <= tCount && modes.indexOf(r.md) >= 0; });
+    if (due >= 0) { var r = tReq.splice(due, 1)[0]; ch = elem(r.s); md = r.md; }
+    if (!ch) {
+      var w = [];
+      TAULA.forEach(function (el) { modes.forEach(function (m) { var k = tKey(el, m); if (tRecent.indexOf(k) < 0) w.push([el, m, Math.pow(6 - box(k), 2)]); }); });
+      var tot = w.reduce(function (a, x) { return a + x[2]; }, 0), rnd = Math.random() * tot;
+      for (var i = 0; i < w.length; i++) { rnd -= w[i][2]; if (rnd <= 0) { ch = w[i][0]; md = w[i][1]; break; } }
+      if (!ch) { ch = w[0][0]; md = w[0][1]; }
+    }
+    tCur = ch; tMode = md; tDone = false; tPicked = [];
+    tRecent.push(tKey(ch, md)); if (tRecent.length > 10) tRecent.shift();
+    tRender();
+  }
+  function tRender() {
+    var el = tCur;
+    $('t-ask').innerHTML = { nom: 'Com es diu?', sim: 'Quin és el símbol?', ox: 'Quins nombres d\'oxidació té? Marca\'ls tots' }[tMode] + '<span class="tag">' + TIPUS[el.t] + '</span>';
+    var p = $('t-prompt');
+    if (tMode === 'sim') { p.className = 'prompt name'; p.textContent = el.n; }
+    else { p.className = 'prompt'; p.innerHTML = '<span class="f">' + el.s + '</span>' + (tMode === 'ox' ? ' <span class="muted" style="font-size:1.1rem;font-weight:400">' + esc(el.n) + '</span>' : ''); }
+    var a = $('t-ans'); a.value = ''; a.disabled = false;
+    a.hidden = tMode === 'ox';
+    a.placeholder = tMode === 'nom' ? 'per exemple: manganès' : 'per exemple: Mn';
+    $('t-keys').hidden = tMode !== 'nom';
+    var ox = $('t-ox'); ox.hidden = tMode !== 'ox'; ox.innerHTML = '';
+    if (tMode === 'ox') OXV.forEach(function (v) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'chip opt'; b.textContent = oxR(v); b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function () {
+        if (tDone) return;
+        var i = tPicked.indexOf(v); if (i >= 0) tPicked.splice(i, 1); else tPicked.push(v);
+        b.setAttribute('aria-pressed', String(tPicked.indexOf(v) >= 0));
+      });
+      ox.appendChild(b);
+    });
+    $('t-fb').innerHTML = ''; $('t-check').textContent = 'Comprova'; $('t-dunno').hidden = false;
+    if (tMode !== 'ox') setTimeout(function () { try { a.focus({ preventScroll: true }); } catch (e) {} }, 0);
+  }
+  function tGrade(dunno) {
+    var el = tCur, raw = $('t-ans').value, res;
+    if (dunno || (tMode !== 'ox' && !raw.trim()) || (tMode === 'ox' && !tPicked.length)) res = { lvl: 'bad' };
+    else res = tMode === 'nom' ? checkElemName(el, raw) : tMode === 'sim' ? checkElemSym(el, raw) : checkElemOx(el, tPicked);
+    tDone = true;
+    setBox(tKey(el, tMode), res.lvl, false);
+    S.nToday++; if (res.lvl === 'ok') { S.okToday++; S.streak++; } else S.streak = 0;
+    if (res.lvl === 'bad') tReq.push({ s: el.s, md: tMode, at: tCount + 3 });
+    if (res.lvl === 'warn') tReq.push({ s: el.s, md: tMode, at: tCount + 5 });
+    save();
+    var title = res.lvl === 'ok' ? 'Correcte!' : res.lvl === 'warn' ? 'Gairebé' : (dunno ? 'Aquesta és la resposta' : 'No és correcte');
+    var html = '<div class="fb ' + res.lvl + '"><h3>' + title + '</h3>';
+    if (res.msg) html += '<p><b>' + res.msg + '</b></p>';
+    html += cellHtml(el, true);
+    if (tMode === 'ox' && el.ox.some(function (v) { return v < 0; })) html += '<p class="how">± vol dir que té el positiu i el negatiu.' + (el.s === 'O' ? ' L\'oxigen fa −I només als peròxids.' : '') + '</p>';
+    html += '</div>';
+    $('t-fb').innerHTML = html;
+    $('t-ans').disabled = true; $('t-check').textContent = 'Següent →'; $('t-dunno').hidden = true;
+    $('t-check').focus({ preventScroll: true });
+    tScore();
+  }
+  function tScore() {
+    var tot = 0; TAULA.forEach(function (el) { ['nom', 'sim', 'ox'].forEach(function (m) { tot += Math.min(box(tKey(el, m)), 3); }); });
+    var pct = Math.round(100 * tot / (TAULA.length * 9));
+    $('t-score').innerHTML = 'Avui: <b>' + S.okToday + '</b> encerts de <b>' + S.nToday + '</b><span>Taula dominada: <b>' + pct + '%</b></span>';
+  }
+  $('t-form').addEventListener('submit', function (e) { e.preventDefault(); if (tDone) tNext(); else tGrade(false); });
+  $('t-dunno').addEventListener('click', function () { if (!tDone) tGrade(true); });
+  $('t-keys').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || tDone) return;
+    var inp = $('t-ans'), k = b.dataset.k, st = inp.selectionStart == null ? inp.value.length : inp.selectionStart, en = inp.selectionEnd == null ? st : inp.selectionEnd;
+    inp.value = inp.value.slice(0, st) + k + inp.value.slice(en); inp.focus(); try { inp.setSelectionRange(st + 1, st + 1); } catch (er) {}
+  });
+  function renderTm() { document.querySelectorAll('[data-tm]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.tm === S.tm)); }); }
+  document.querySelectorAll('[data-tm]').forEach(function (b) { b.addEventListener('click', function () { S.tm = b.dataset.tm; save(); renderTm(); tNext(); }); });
+  (function () {
+    var COLS = [1, 2, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17], html = '';
+    for (var p = 1; p <= 7; p++) COLS.forEach(function (g) {
+      var el = TAULA.find(function (e) { return e.p === p && e.g === g; });
+      html += el ? '<div class="el ' + el.t + '"><b>' + el.s + '</b>' + el.oxTxt.join(' ') + '<br><span class="muted">' + esc(el.n) + '</span></div>' : '<div class="gap"></div>';
+    });
+    $('t-map').innerHTML = html;
+  })();
+
   /* ---------- Exam ---------- */
   var exam = null;
-  var QUOTA = ['ion', 'hidesp', 'elem', 'hidracid', 'oxid', 'oxid', 'perox', 'hidrox', 'hidrur', 'sal'];
+  var QUOTAS = {
+    bin: ['ion', 'hidesp', 'elem', 'hidracid', 'oxid', 'oxid', 'perox', 'hidrur', 'sal', 'sal'],
+    tern: ['hidrox', 'oxoacid', 'oxoacid', 'oxisal', 'oxisal', 'oxisal', 'salacida', 'oxoanio', 'diacid|tioacid', 'saldoble|hidratada'],
+    all: ['ion|hidesp|elem', 'hidracid', 'oxid|perox', 'hidrur|sal', 'sal', 'hidrox', 'oxoacid', 'oxisal', 'oxisal|oxoanio', 'salacida']
+  };
+  function renderEscope() { document.querySelectorAll('[data-escope]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.escope === S.escope)); }); }
+  document.querySelectorAll('[data-escope]').forEach(function (b) {
+    b.addEventListener('click', function () { S.escope = b.dataset.escope; save(); renderEscope(); newExam(); });
+  });
   function newExam() {
-    var used = {};
+    var used = {}, sc = S.escope || 'all', nah = ITEMS.find(function (i) { return i.boost; });
     function draw() {
-      return shuffle(QUOTA.map(function (f) {
-        var c = shuffle(ITEMS.filter(function (i) { return i.fam === f && !used[i.id]; }));
+      return shuffle(QUOTAS[sc].map(function (slot) {
+        var fams = slot.split('|'), f = pick(fams);
+        if (f === 'salacida' && nah && !used[nah.id] && Math.random() < 0.5) { used[nah.id] = 1; return nah; }
+        var c = shuffle(ITEMS.filter(function (i) { return i.fam === f && !used[i.id] && (sc === 'all' || inScope(i, sc)); }));
+        if (!c.length) c = shuffle(ITEMS.filter(function (i) { return fams.indexOf(i.fam) >= 0 && !used[i.id]; }));
         var it = c[0]; used[it.id] = 1; return it;
       }));
     }
@@ -996,6 +1470,7 @@ if (typeof module !== 'undefined') module.exports = { ITEMS: ITEMS, checkName: c
   $('ex-grade').addEventListener('click', gradeExam);
   $('ex-new').addEventListener('click', function () { newExam(); window.scrollTo({ top: 0 }); });
 
+  renderScope(); renderEscope(); renderTm(); tScore();
   renderDir(); renderChips(); renderStats(); fcSide(S.fcSide || 'f');
   route();
 })();

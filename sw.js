@@ -1,8 +1,7 @@
 // Offline cache for the formulation app. The version changes whenever a file changes.
-const CACHE = 'formulacio-402631d39c';
+const CACHE = 'formulacio-c9872a0787';
 const FILES = [
  "./",
- ".nojekyll",
  "fonts/AtkinsonHyperlegible-400-latin-ext.woff2",
  "fonts/AtkinsonHyperlegible-400-latin.woff2",
  "fonts/AtkinsonHyperlegible-700-latin-ext.woff2",
@@ -18,8 +17,11 @@ const FILES = [
  "index.html",
  "manifest.webmanifest"
 ];
+// Online: the page always comes from the network (newest version). Offline: the saved copy.
 self.addEventListener('install', function (e) {
-  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));
+  e.waitUntil(caches.open(CACHE).then(function (c) {
+    return c.addAll(FILES.map(function (f) { return new Request(f, { cache: 'reload' }); }));
+  }).then(function () { return self.skipWaiting(); }));
 });
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (keys) {
@@ -30,6 +32,15 @@ self.addEventListener('fetch', function (e) {
   if (e.request.method !== 'GET') return;
   var url = new URL(e.request.url);
   if (url.origin !== location.origin) return;
+  if (e.request.mode === 'navigate' || /\/(index\.html)?$/.test(url.pathname)) {
+    e.respondWith(
+      fetch(e.request, { cache: 'no-cache' }).then(function (res) {
+        if (res.ok) { var copy = res.clone(); caches.open(CACHE).then(function (c) { c.put('index.html', copy); }); }
+        return res;
+      }).catch(function () { return caches.match('index.html'); })
+    );
+    return;
+  }
   e.respondWith(
     caches.match(e.request, { ignoreSearch: true }).then(function (hit) {
       if (hit) return hit;
